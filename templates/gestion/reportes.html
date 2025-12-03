@@ -1,0 +1,229 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">📊 Reportes del Sistema</h2>
+
+    <!-- Filtros -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">🔍 Filtros de Reportes</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Fecha Inicio</label>
+                    <input type="date" name="fecha_inicio" class="form-control" 
+                           value="{{ fecha_inicio }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Fecha Fin</label>
+                    <input type="date" name="fecha_fin" class="form-control" 
+                           value="{{ fecha_fin }}">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">
+                        📈 Aplicar Filtros
+                    </button>
+                    <a href="{% url 'reportes' %}" class="btn btn-secondary">
+                        🔄 Limpiar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Estadísticas Rápidas -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body text-center">
+                    <h5>📥 Entradas</h5>
+                    <h2>{{ total_entradas }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body text-center">
+                    <h5>📤 Salidas</h5>
+                    <h2>{{ total_salidas }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body text-center">
+                    <h5>⚖️ Ajustes</h5>
+                    <h2>{{ total_ajustes }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body text-center">
+                    <h5>⚠️ Stock Bajo</h5>
+                    <h2>{{ materiales_stock_bajo|length }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertas de Stock Bajo -->
+    {% if materiales_stock_bajo %}
+    <div class="card mb-4 border-warning">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">🚨 Alertas - Stock Bajo o Sin Stock</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Stock Actual</th>
+                            <th>Stock Mínimo</th>
+                            <th>Estado</th>
+                            <th>Unidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for material in materiales_stock_bajo %}
+                        <tr class="{% if material.stock_actual <= 0 %}table-danger{% else %}table-warning{% endif %}">
+                            <td><strong>{{ material.nombre }}</strong></td>
+                            <td>
+                                <span class="badge {% if material.stock_actual <= 0 %}bg-danger{% else %}bg-warning{% endif %}">
+                                    {{ material.stock_actual }}
+                                </span>
+                            </td>
+                            <td>{{ material.stock_minimo }}</td>
+                            <td>
+                                {% if material.stock_actual <= 0 %}
+                                    <span class="badge bg-danger">SIN STOCK</span>
+                                {% else %}
+                                    <span class="badge bg-warning">STOCK BAJO</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ material.unidad_medida|default:"-" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Últimos Movimientos -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">📋 Últimos Movimientos</h5>
+        </div>
+        <div class="card-body">
+            {% if movimientos %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Material</th>
+                            <th>Bodega</th>
+                            <th>Cantidad</th>
+                            <th>Proyecto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for movimiento in movimientos %}
+                        <tr>
+                            <td>{{ movimiento.fecha_movimiento|date:"d/m/Y H:i" }}</td>
+                            <td>
+                                {% if movimiento.tipo_movimiento == 'ENTRADA' %}
+                                    <span class="badge bg-success">📥 ENTRADA</span>
+                                {% elif movimiento.tipo_movimiento == 'SALIDA' %}
+                                    <span class="badge bg-danger">📤 SALIDA</span>
+                                {% else %}
+                                    <span class="badge bg-warning">⚖️ AJUSTE</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ movimiento.id_material.nombre }}</td>
+                            <td>{{ movimiento.id_bodega.nombre_bodega }}</td>
+                            <td>
+                                <span class="badge {% if movimiento.tipo_movimiento == 'ENTRADA' %}bg-success{% else %}bg-danger{% endif %}">
+                                    {{ movimiento.cantidad }} {{ movimiento.id_material.unidad_medida|default:"" }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if movimiento.id_proyecto %}
+                                    {{ movimiento.id_proyecto.nombre_proyecto }}
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No hay movimientos registrados en el período seleccionado.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Materiales Más Movidos -->
+    <div class="card">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0">📈 Materiales Más Movidos (Top 10)</h5>
+        </div>
+        <div class="card-body">
+            {% if materiales_mas_movidos %}
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Material</th>
+                            <th>Total Movimientos</th>
+                            <th>Stock Actual</th>
+                            <th>Estado Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for material in materiales_mas_movidos %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td><strong>{{ material.nombre }}</strong></td>
+                            <td>
+                                <span class="badge bg-primary">{{ material.total_movimientos }}</span>
+                            </td>
+                            <td>
+                                <span class="badge {% if material.stock_actual <= material.stock_minimo %}bg-warning{% else %}bg-success{% endif %}">
+                                    {{ material.stock_actual }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if material.stock_actual <= 0 %}
+                                    <span class="badge bg-danger">SIN STOCK</span>
+                                {% elif material.stock_actual <= material.stock_minimo %}
+                                    <span class="badge bg-warning">STOCK BAJO</span>
+                                {% else %}
+                                    <span class="badge bg-success">NORMAL</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No hay suficientes datos para mostrar estadísticas.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Botón de volver -->
+    <div class="mt-4">
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Volver al Dashboard</a>
+    </div>
+</div>
+{% endblock %}

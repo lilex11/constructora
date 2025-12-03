@@ -1,0 +1,52 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="text-center mb-4">iConstruction - Dashboard</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Materiales</h5>
+                <p class="card-text display-4">{{ total_materiales }}</p>
+                <a href="{% url 'gestionar_materiales' %}" class="btn btn-light">Gestionar</a>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Bodegas</h5>
+                <p class="card-text display-4">{{ total_bodegas }}</p>
+                <a href="{% url 'bodega' %}" class="btn btn-light">Ver</a>
+            </div>
+        </div>
+    </div>
+
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Acciones Rápidas</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'agregar_material' %}" class="btn btn-primary me-2">Agregar Material</a>
+                <a href="{% url 'registrar_movimiento' %}" class="btn btn-success me-2">Registrar Movimiento</a>
+                <a href="/admin/" class="btn btn-secondary me-2">Panel Admin</a>
+                
+                <!-- Botones adicionales para completar los 11 -->
+                
+                <a href="{% url 'reportes' %}" class="btn btn-dark me-2">Reportes</a>
+                <a href="{% url 'proveedores' %}" class="btn btn-warning me-2">Proveedores</a>
+                <a href="{% url 'configuracion' %}" class="btn btn-light me-2">Configuración</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

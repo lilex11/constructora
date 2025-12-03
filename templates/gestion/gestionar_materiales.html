@@ -1,0 +1,100 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">📦 Gestión de Materiales</h2>
+
+    <!-- Botones de acción -->
+    <div class="mb-4">
+        <a href="{% url 'agregar_material' %}" class="btn btn-success">
+            ➕ Agregar Nuevo Material
+        </a>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Volver al Dashboard</a>
+    </div>
+
+    <!-- Tabla de materiales -->
+    {% if materiales %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Unidad Medida</th>
+                    <th>Stock Mínimo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for material in materiales %}
+                <tr>
+                    <td><strong>{{ material.codigo_material }}</strong></td>
+                    <td>{{ material.nombre }}</td>
+                    <td>
+                        {% if material.unidad_medida %}
+                            {{ material.unidad_medida }}
+                        {% else %}
+                            <span class="text-muted">No definida</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ material.stock_minimo }}</td>
+                    <td>
+                        {% if material.estado %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="#" class="btn btn-sm btn-primary">Editar</a>
+                        <a href="#" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        <h4>No hay materiales registrados</h4>
+        <p>Comienza agregando tu primer material haciendo clic en el botón "Agregar Nuevo Material".</p>
+    </div>
+    {% endif %}
+
+ <!-- Estadísticas -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5>Total Materiales</h5>
+                <h3>{{ materiales.count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5>Materiales Activos</h5>
+                <h3>{{ materiales_activos }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5>Materiales Inactivos</h5>
+                <h3>{{ materiales_inactivos }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<!-- ... -->
+<th>Stock Actual</th>
+<!-- ... -->
+<td>
+    <span class="badge {% if material.stock_actual_calculado > material.stock_minimo %}bg-success{% else %}bg-warning{% endif %}">
+        {{ material.stock_actual_calculado }}
+    </span>
+</td>

@@ -1,0 +1,107 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">⚙️ Configuración del Sistema</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Estadísticas del Sistema -->
+                    <h5 class="mb-3">📊 Resumen del Sistema</h5>
+                    <div class="row text-center mb-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Materiales</h6>
+                                    <h3 class="text-primary">{{ total_materiales }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Bodegas</h6>
+                                    <h3 class="text-success">{{ total_bodegas }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Movimientos</h6>
+                                    <h3 class="text-info">{{ total_movimientos }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyectos -->
+                    <div class="row text-center mb-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Proyectos Activos</h6>
+                                    <h3 class="text-warning">{{ proyectos_activos }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Proyectos Completados</h6>
+                                    <h3 class="text-success">{{ proyectos_completados }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Acciones Rápidas -->
+                    <h5 class="mb-3">🚀 Acciones Rápidas</h5>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center mb-4">
+                        <a href="/admin/" class="btn btn-outline-primary me-2">
+                            👑 Panel de Administración
+                        </a>
+                        <a href="{% url 'reportes' %}" class="btn btn-outline-success me-2">
+                            📊 Ver Reportes
+                        </a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                            🏠 Volver al Inicio
+                        </a>
+                    </div>
+
+                    <!-- Información del Sistema -->
+                    <h5 class="mb-3">ℹ️ Información del Sistema</h5>
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li>✅ <strong>Sistema:</strong> iConstruction</li>
+                                        <li>✅ <strong>Versión:</strong> 1.0</li>
+                                        <li>✅ <strong>Base de Datos:</strong> MariaDB</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li>✅ <strong>Desarrollado con:</strong> Django</li>
+                                        <li>✅ <strong>Framework Frontend:</strong> Bootstrap</li>
+                                        <li>✅ <strong>Estado:</strong> 🟢 En funcionamiento</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje de estado -->
+                    <div class="alert alert-success mt-4 text-center">
+                        <h6 class="mb-0">✅ Sistema funcionando correctamente</h6>
+                        <small class="mb-0">Todos los módulos operativos</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

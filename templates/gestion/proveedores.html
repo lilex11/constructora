@@ -1,0 +1,116 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">🏢 Gestión de Proveedores</h2>
+
+    <!-- Botones de acción -->
+    <div class="mb-4">
+        <a href="/admin/gestion/proveedor/add/" class="btn btn-success">
+            ➕ Agregar Nuevo Proveedor
+        </a>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Volver al Dashboard</a>
+    </div>
+
+    <!-- Lista de Proveedores -->
+    {% if proveedores %}
+    <div class="row">
+        {% for proveedor in proveedores %}
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-header {% if proveedor.estado %}bg-success text-white{% else %}bg-secondary text-white{% endif %}">
+                    <h5 class="mb-0">🏢 {{ proveedor.nombre }}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <strong>📋 RUC:</strong> {{ proveedor.ruc }}<br>
+                        {% if proveedor.telefono %}
+                        <strong>📞 Teléfono:</strong> {{ proveedor.telefono }}<br>
+                        {% endif %}
+                        {% if proveedor.email %}
+                        <strong>📧 Email:</strong> {{ proveedor.email }}<br>
+                        {% endif %}
+                        {% if proveedor.direccion %}
+                        <strong>📍 Dirección:</strong> {{ proveedor.direccion|truncatewords:10 }}<br>
+                        {% endif %}
+                    </p>
+                    
+                    <div class="mt-2">
+                        {% if proveedor.estado %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">
+                        Registrado: {{ proveedor.fecha_registro|date:"d/m/Y" }}
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Mensaje si no hay proveedores -->
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <h3 class="text-muted">📭 No hay proveedores registrados</h3>
+            <p class="text-muted mb-4">
+                Comienza agregando tus proveedores de materiales de construcción.
+            </p>
+            <a href="/admin/gestion/proveedor/add/" class="btn btn-success btn-lg">
+                ➕ Agregar Primer Proveedor
+            </a>
+            
+            <!-- Ejemplos de proveedores -->
+            <div class="mt-4">
+                <h6>🏗️ Proveedores típicos en construcción:</h6>
+                <div class="row justify-content-center">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>🏭 Cementos Lima</h6>
+                                <p class="small mb-1"><strong>RUC:</strong> 20100012345</p>
+                                <p class="small mb-1">Cemento, cal, yeso</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>🔩 Aceros Arequipa</h6>
+                                <p class="small mb-1"><strong>RUC:</strong> 20100054321</p>
+                                <p class="small mb-1">Varillas, alambres</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>🧱 Cerámicos San Lorenzo</h6>
+                                <p class="small mb-1"><strong>RUC:</strong> 20100067890</p>
+                                <p class="small mb-1">Ladrillos, cerámicos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Información adicional -->
+    <div class="card mt-4">
+        <div class="card-body">
+            <h6>💡 ¿Por qué registrar proveedores?</h6>
+            <ul class="mb-0">
+                <li><strong>Control de compras:</strong> Saber de quién compras cada material</li>
+                <li><strong>Contacto rápido:</strong> Tener a mano teléfonos y emails</li>
+                <li><strong>Historial:</strong> Seguimiento de tus relaciones comerciales</li>
+                <li><strong>Futuras integraciones:</strong> Base para módulo de compras</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">🏭 Gestión de Bodegas</h2>
+
+    <!-- Botón para agregar bodega (si lo quieres después) -->
+    <div class="mb-4">
+        <a href="/admin/gestion/bodega/add/" class="btn btn-success">
+            ➕ Agregar Nueva Bodega
+        </a>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Volver al Dashboard</a>
+    </div>
+
+    <!-- Lista de Bodegas -->
+    {% if bodegas %}
+    <div class="row">
+        {% for bodega in bodegas %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header {% if bodega.tipo == 'CENTRAL' %}bg-primary text-white{% else %}bg-success text-white{% endif %}">
+                    <h5 class="mb-0">
+                        {% if bodega.tipo == 'CENTRAL' %}
+                            🏢 {{ bodega.nombre_bodega }}
+                        {% else %}
+                            🏠 {{ bodega.nombre_bodega }}
+                        {% endif %}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <strong>📍 Ubicación:</strong> {{ bodega.ubicacion }}<br>
+                        <strong>📋 Tipo:</strong> 
+                        {% if bodega.tipo == 'CENTRAL' %}
+                            <span class="badge bg-primary">Bodega Central</span>
+                        {% else %}
+                            <span class="badge bg-success">Bodega Local</span>
+                        {% endif %}
+                    </p>
+                    
+                    <!-- Estadísticas -->
+                    <div class="row text-center mt-3">
+                        <div class="col-6">
+                            <div class="border rounded p-2 bg-light">
+                                <small class="text-muted">Materiales</small>
+                                <h5 class="mb-0 text-primary">{{ bodega.total_materiales }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-2 bg-light">
+                                <small class="text-muted">Movimientos</small>
+                                <h5 class="mb-0 text-info">{{ bodega.total_movimientos }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">
+                        ID: {{ bodega.id_bodega }}
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Mensaje si no hay bodegas -->
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <h3 class="text-muted">🚫 No hay bodegas registradas</h3>
+            <p class="text-muted mb-4">
+                Para poder registrar movimientos de materiales, primero necesitas crear bodegas.
+            </p>
+            <div class="alert alert-warning">
+                <h5>💡 ¿Cómo agregar bodegas?</h5>
+                <p class="mb-2">Puedes agregar bodegas de dos formas:</p>
+                <ol class="text-start">
+                    <li><strong>Desde el Panel de Administración:</strong> 
+                        <a href="/admin/gestion/bodega/add/" class="btn btn-sm btn-outline-primary ms-2">
+                            Ir al Admin
+                        </a>
+                    </li>
+                    <li><strong>Directamente en la base de datos</strong> usando HeidiSQL o phpMyAdmin</li>
+                </ol>
+            </div>
+            
+            <!-- Ejemplos de bodegas sugeridas -->
+            <div class="mt-4">
+                <h6>🏭 Bodegas sugeridas para empezar:</h6>
+                <div class="row justify-content-center">
+                    <div class="col-md-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>🏢 Bodega Central</h6>
+                                <p class="small mb-1"><strong>Tipo:</strong> CENTRAL</p>
+                                <p class="small mb-1"><strong>Ubicación:</strong> Oficina Principal</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>🏠 Bodega Obra</h6>
+                                <p class="small mb-1"><strong>Tipo:</strong> LOCAL</p>
+                                <p class="small mb-1"><strong>Ubicación:</strong> Sitio de Construcción</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Información adicional -->
+    <div class="card mt-4">
+        <div class="card-body">
+            <h6>💡 Tipos de Bodegas:</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge bg-primary me-2">CENTRAL</span>
+                        <span>Bodega principal de la empresa</span>
+                    </div>
+                    <ul class="small text-muted">
+                        <li>Almacenamiento general</li>
+                        <li>Gestión centralizada</li>
+                        <li>Distribución a bodegas locales</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge bg-success me-2">LOCAL</span>
+                        <span>Bodega en sitio de obra</span>
+                    </div>
+                    <ul class="small text-muted">
+                        <li>Uso directo en proyectos</li>
+                        <li>Almacenamiento temporal</li>
+                        <li>Cercana al área de trabajo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

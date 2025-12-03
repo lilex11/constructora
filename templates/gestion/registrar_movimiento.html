@@ -1,0 +1,139 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">📥 Registrar Movimiento de Materiales</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- Mensajes -->
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <!-- Tipo de Movimiento -->
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Movimiento *</label>
+                            <select name="tipo_movimiento" class="form-select" required>
+                                <option value="">Seleccionar tipo...</option>
+                                <option value="ENTRADA">📥 Entrada (Ingreso a bodega)</option>
+                                <option value="SALIDA">📤 Salida (Retiro de bodega)</option>
+                                <option value="AJUSTE">⚖️ Ajuste de inventario</option>
+                            </select>
+                        </div>
+
+                        <!-- Material -->
+                        <div class="mb-3">
+                            <label class="form-label">Material *</label>
+                            <select name="id_material" class="form-select" required>
+                                <option value="">Seleccionar material...</option>
+                                {% for material in materiales %}
+                                <option value="{{ material.id_material }}">
+                                    {{ material.codigo_material }} - {{ material.nombre }} 
+                                    ({{ material.unidad_medida|default:"Sin unidad" }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Bodega -->
+                        <div class="mb-3">
+                            <label class="form-label">Bodega *</label>
+                            <select name="id_bodega" class="form-select" required>
+                                <option value="">Seleccionar bodega...</option>
+                                {% for bodega in bodegas %}
+                                <option value="{{ bodega.id_bodega }}">
+                                    {{ bodega.nombre_bodega }} - {{ bodega.get_tipo_display }} 
+                                    ({{ bodega.ubicacion }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Proyecto (Opcional) -->
+                        <div class="mb-3">
+                            <label class="form-label">Proyecto</label>
+                            <select name="id_proyecto" class="form-select">
+                                <option value="">Sin proyecto (general)</option>
+                                {% for proyecto in proyectos_activos %}
+                                <option value="{{ proyecto.id_proyecto }}">
+                                    {{ proyecto.nombre_proyecto }} 
+                                    ({{ proyecto.fecha_inicio|date:"d/m/Y" }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">Opcional: Asignar a un proyecto específico</div>
+                        </div>
+
+                        <!-- Cantidad -->
+                        <div class="mb-3">
+                            <label class="form-label">Cantidad *</label>
+                            <input type="number" name="cantidad" class="form-control" 
+                                   min="1" required placeholder="Ej: 100">
+                            <div class="form-text">Cantidad a ingresar o retirar</div>
+                        </div>
+
+                        <!-- Observaciones -->
+                        <div class="mb-3">
+                            <label class="form-label">Observaciones</label>
+                            <textarea name="observaciones" class="form-control" rows="3" 
+                                      placeholder="Motivo del movimiento, proveedor, destinatario..."></textarea>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                💾 Registrar Movimiento
+                            </button>
+                            <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                                ❌ Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Información adicional -->
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h6>💡 Tipos de Movimiento:</h6>
+                    <ul class="mb-0">
+                        <li><strong>📥 Entrada:</strong> Ingreso de materiales a bodega (compra, devolución, etc.)</li>
+                        <li><strong>📤 Salida:</strong> Retiro de materiales de bodega (uso en obra, venta, etc.)</li>
+                        <li><strong>⚖️ Ajuste:</strong> Corrección de inventario (sobrantes, faltantes, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Actualizar placeholder según tipo de movimiento
+    const tipoSelect = document.querySelector('select[name="tipo_movimiento"]');
+    const cantidadInput = document.querySelector('input[name="cantidad"]');
+    
+    tipoSelect.addEventListener('change', function() {
+        const tipo = this.value;
+        if (tipo === 'ENTRADA') {
+            cantidadInput.placeholder = 'Ej: 100 (cantidad que ingresa)';
+        } else if (tipo === 'SALIDA') {
+            cantidadInput.placeholder = 'Ej: 50 (cantidad que sale)';
+        } else {
+            cantidadInput.placeholder = 'Ej: 100';
+        }
+    });
+});
+</script>
+{% endblock %}
