@@ -67,3 +67,4 @@ class MovimientoForm(forms.ModelForm):
         self.fields['id_material'].queryset = Material.objects.all().order_by('nombre')
         self.fields['id_bodega'].queryset = Bodega.objects.all().order_by('nombre_bodega')
         self.fields['id_proyecto'].queryset = Proyecto.objects.all().order_by('nombre_proyecto')
+

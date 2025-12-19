@@ -92,3 +92,4 @@ class Proveedor(models.Model):
     
     def __str__(self):
         return f"{self.nombre} (RUC: {self.ruc})"
+    

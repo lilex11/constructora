@@ -46,9 +46,21 @@
                         {% endif %}
                     </td>
                     <td>
-                        <a href="#" class="btn btn-sm btn-primary">Editar</a>
-                        <a href="#" class="btn btn-sm btn-danger">Eliminar</a>
-                    </td>
+                             <a href="{% url 'editar_material' pk=material.id_material %}" 
+                            class="btn btn-sm btn-primary">
+                            <i class="fas fa-edit"></i> Editar
+                        </a>
+
+                                         <form action="{% url 'eliminar_material' pk=material.id_material %}" 
+                              method="post" 
+                              style="display: inline;"
+                              onsubmit="return confirm('¿Confirma la eliminación del material {{ material.nombre }} (Código: {{ material.codigo_material }})? Esta acción es irreversible.');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash-alt"></i> Eliminar
+                            </button>
+                        </form>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -68,22 +80,6 @@
             <div class="card-body">
                 <h5>Total Materiales</h5>
                 <h3>{{ materiales.count }}</h3>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-success">
-            <div class="card-body">
-                <h5>Materiales Activos</h5>
-                <h3>{{ materiales_activos }}</h3>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-warning">
-            <div class="card-body">
-                <h5>Materiales Inactivos</h5>
-                <h3>{{ materiales_inactivos }}</h3>
             </div>
         </div>
     </div>

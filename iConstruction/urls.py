@@ -12,5 +12,7 @@ urlpatterns = [
     path('reportes/', views.reportes, name='reportes'),
     path('proveedores/', views.proveedores, name='proveedores'),
     path('configuracion/', views.configuracion, name='configuracion'),
-    path('materiales/', views.agregar_material, name='gestion_materiales')  # ← Asegúrate que coincida con tu redirect
+    path('materiales/', views.agregar_material, name='gestion_materiales'),  # ← Asegúrate que coincida con tu redirect
+    path('gestionar-materiales/editar/<int:pk>/', views.editar_material, name='editar_material'),
+    path('gestionar-materiales/eliminar/<int:pk>/', views.eliminar_material, name='eliminar_material'),
 ]

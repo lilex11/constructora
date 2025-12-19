@@ -1,8 +1,8 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib import messages
 from .models import Material, Proyecto, Movimiento, Bodega, Proveedor
-from .forms import  MovimientoForm
+from .forms import  MaterialForm
 
 def dashboard(request):
     """Vista principal del dashboard"""
@@ -208,4 +208,41 @@ def configuracion(request):
         'proyectos_activos': proyectos_activos,
         'proyectos_completados': proyectos_completados,
     })
+
+def editar_material(request, pk):
+    # Usamos 'pk' en la URL, pero buscamos por el campo id_material
+    material = get_object_or_404(Material, id_material=pk)
+
+    if request.method == 'POST':
+        form = MaterialForm(request.POST, instance=material)
+        if form.is_valid():
+            form.save()
+            # Opcional: Agregar mensaje de éxito
+            return redirect('gestionar_materiales')
+    else:
+        # Carga el formulario con los datos del material existente
+        form = MaterialForm(instance=material)
+
+    context = {
+        'form': form,
+        'material': material,
+        'es_edicion': True # Para modificar el título en la plantilla
+    }
+    # Reutilizamos el template de agregar_material
+    return render(request, 'gestion/agregar_material.html', context)
+
+
+# --- NUEVA VISTA: Eliminar Material ---
+def eliminar_material(request, pk):
+    # Usamos 'pk' en la URL, pero buscamos por el campo id_material
+    material = get_object_or_404(Material, id_material=pk)
+
+    if request.method == 'POST':
+        # La lógica de la vista solo necesita eliminar el objeto
+        material.delete()
+        # Opcional: Agregar mensaje de éxito
+        return redirect('gestionar_materiales')
+    
+    # Redirige a la gestión de materiales si se intenta acceder por GET (o puedes mostrar una confirmación)
+    return redirect('gestionar_materiales')
 
